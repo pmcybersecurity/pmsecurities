@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Redeem Coupon | PM. Securities</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="icon" type="image/png"
+href="https://scontent-del3-2.cdninstagram.com/v/t51.82787-19/707097039_17897632374454018_8200499950204435188_n.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --dark: #0B111E;
+    --card: #121A2E;
+    --red: #FF4A5A;
+    --cyan: #00F0FF;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--dark);
+    color: #E2E8F0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -2;
+}
+
+.glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .09;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow.cyan {
+    background: var(--cyan);
+    top: 100px;
+    left: -180px;
+}
+
+.glow.red {
+    background: var(--red);
+    right: -180px;
+    bottom: 0;
+}
+
+header {
+    height: 80px;
+    border-bottom: 1px solid #1E293B;
+    background: rgba(11,17,30,.85);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav {
+    max-width: 1100px;
+    height: 100%;
+    margin: auto;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span { color: var(--red); }
+
+.home-link {
+    color: #94A3B8;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border: 1px solid #263247;
+    padding: 11px 17px;
+    transition: .2s;
+}
+
+.home-link:hover {
+    color: white;
+    border-color: var(--cyan);
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px 35px;
+}
+
+.badge {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid #263247;
+    background: rgba(18,26,46,.7);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #94A3B8;
+    text-transform: uppercase;
+}
+
+.dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+}
+
+h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(38px,6vw,58px);
+    color: white;
+    margin: 27px 0 15px;
+}
+
+.hero p {
+    color: #94A3B8;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+    font-size: 15px;
+}
+
+.main {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 25px 20px 60px;
+}
+
+.card {
+    background: rgba(18,26,46,.78);
+    backdrop-filter: blur(20px);
+    border: 1px solid #263247;
+    border-radius: 8px;
+    padding: 40px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: rgba(0,240,255,.35);
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 31px;
+    margin: 12px 0;
+    color: white;
+}
+
+.description {
+    color: #94A3B8;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.field {
+    margin-bottom: 21px;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #CBD5E1;
+    margin-bottom: 9px;
+    text-transform: uppercase;
+}
+
+.field input {
+    width: 100%;
+    background: #0F172A;
+    border: 1px solid #334155;
+    border-radius: 5px;
+    padding: 15px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+    transition: .2s;
+}
+
+.field input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,240,255,.1);
+}
+
+.field input::placeholder { color: #64748B; }
+
+#redeemBtn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    background: linear-gradient(90deg,var(--cyan),var(--red));
+    color: var(--dark);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .25s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+#redeemBtn:hover {
+    transform: translateY(-2px);
+    opacity: .92;
+}
+
+#redeemBtn:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+    transform: none;
+}
+
+.spinner {
+    width: 17px;
+    height: 17px;
+    border: 2px solid rgba(11,17,30,.3);
+    border-top-color: var(--dark);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+
+.hidden { display: none !important; }
+
+.message {
+    padding: 17px;
+    margin-top: 23px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.message.success {
+    background: #0F2430;
+    border-left: 4px solid var(--cyan);
+    color: #CFFAFE;
+}
+
+.message.error {
+    background: #2A1A1A;
+    border-left: 4px solid var(--red);
+    color: #FECACA;
+}
+
+.instagram {
+    margin-top: 25px;
+    padding: 28px;
+    background: rgba(18,26,46,.6);
+    border: 1px solid #263247;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.instagram h3 {
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+.instagram p {
+    color: #94A3B8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.insta-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 22px;
+    border: 1px solid var(--red);
+    color: var(--red);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.insta-btn:hover {
+    background: var(--red);
+    color: white;
+}
+
+.success-panel {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.success-icon {
+    font-size: 48px;
+}
+
+.success-panel h2 {
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+}
+
+.success-panel p {
+    color: #94A3B8;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.email-display {
+    background: #0F172A;
+    border: 1px solid #334155;
+    padding: 15px;
+    color: var(--cyan);
+    border-radius: 5px;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--cyan);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+footer {
+    border-top: 1px solid #1E293B;
+    padding: 30px 20px;
+    color: #64748B;
+    font-size: 11px;
+}
+
+.footer-inner {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media(max-width:600px) {
+    .hero { padding-top: 60px; }
+    .card { padding: 27px 21px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .logo { font-size: 19px; }
+    .home-link { padding: 9px 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow cyan"></div>
+<div class="glow red"></div>
+
+<header>
+    <div class="nav">
+        <a href="index.html" class="logo">
+            PM.<span>SECURITIES</span>
+        </a>
+
+        <a href="index.html" class="home-link">
+            ← RETURN HOME
+        </a>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="badge">
+        <span class="dot"></span>
+        SECURE COUPON REDEMPTION
+    </div>
+
+    <h1>Unlock Your Access.</h1>
+
+    <p>
+        Have a PM. Securities coupon?
+        Redeem your code, create your account
+        and unlock access to cybersecurity training.
+    </p>
+
+</section>
+
+<div class="main">
+
+    <section class="card" id="formCard">
+
+        <span class="eyebrow">ACCOUNT REGISTRATION</span>
+
+        <h2>Redeem Your Coupon</h2>
+
+        <p class="description">
+            Enter your unique coupon code and create your
+            PM. Securities account. Your coupon can only
+            be redeemed once.
+        </p>
+
+        <form id="redeemForm">
+
+            <div class="field">
+                <label for="coupon">Coupon Code</label>
+                <input
+                    type="text"
+                    id="coupon"
+                    placeholder="e.g. PM-001"
+                    maxlength="100"
+                    autocomplete="off"
+                    required>
+            </div>
+
+            <div class="field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    maxlength="254"
+                    required>
+            </div>
+
+            <div class="field">
+                <label for="password">Create Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Minimum 8 characters"
+                    autocomplete="new-password"
+                    minlength="8"
+                    maxlength="72"
+                    required>
+            </div>
+
+            <div class="field">
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Enter your password again"
+                    autocomplete="new-password"
+                    minlength="8"
+                    maxlength="72"
+                    required>
+            </div>
+
+            <button type="submit" id="redeemBtn">
+
+                <span id="buttonText">
+                    REDEEM COUPON →
+                </span>
+
+                <span id="spinner" class="spinner hidden"></span>
+
+            </button>
+
+        </form>
+
+        <div id="message" class="message hidden" role="status" aria-live="polite"></div>
+
+    </section>
+
+    <section id="successCard" class="card hidden">
+
+        <div class="success-panel">
+
+            <div class="success-icon">✓</div>
+
+            <span class="eyebrow">REDEMPTION COMPLETE</span>
+
+            <h2>You're In!</h2>
+
+            <p>
+                Your coupon has been successfully redeemed
+                and your PM. Securities account has been created.
+            </p>
+
+            <div class="email-display" id="successEmail"></div>
+
+            <p>
+                You can now use your email and password
+                to sign in to your PM. Securities account.
+            </p>
+
+            <a href="index.html" class="insta-btn">
+                RETURN TO HOMEPAGE →
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="instagram">
+
+        <h3>Stay Connected With PM.</h3>
+
+        <p>
+            Follow us on Instagram for cybersecurity news,
+            free workshops, course announcements, learning
+            opportunities and exclusive updates.
+        </p>
+
+        <a
+            href="https://www.instagram.com/pm.securities/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="insta-btn">
+            FOLLOW @PM.SECURITIES →
+        </a>
+
+    </section>
+
+</div>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+
+        <span style="font-family:'Space Grotesk';font-weight:700;">
+            PM. SECURITIES
+        </span>
+
+        <span>© 2026 PM. Securities. All rights reserved.</span>
+
+    </div>
+</footer>
+
+<script>
+const SUPABASE_URL =
+    "https://dxabaafoboaoawwmignq.supabase.co";
+
+const REDEEM_URL =
+    `${SUPABASE_URL}/functions/v1/redeem`;
+
+const form = document.getElementById("redeemForm");
+const button = document.getElementById("redeemBtn");
+const buttonText = document.getElementById("buttonText");
+const spinner = document.getElementById("spinner");
+const message = document.getElementById("message");
+
+const formCard = document.getElementById("formCard");
+const successCard = document.getElementById("successCard");
+
+function showMessage(type, text) {
+    message.className = "message " + type;
+    message.textContent = text;
+}
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    message.classList.add("hidden");
+
+    const code = document.getElementById("coupon").value
+        .trim().toUpperCase();
+
+    const email = document.getElementById("email").value
+        .trim().toLowerCase();
+
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        showMessage("error", "Your passwords do not match.");
+        return;
+    }
+
+    if (password.length < 8 || password.length > 72) {
+        showMessage("error", "Password must be between 8 and 72 characters.");
+        return;
+    }
+
+    button.disabled = true;
+    spinner.classList.remove("hidden");
+    buttonText.textContent = "PROCESSING REDEMPTION...";
+
+    try {
+        const response = await fetch(REDEEM_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                code,
+                email,
+                password
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            showMessage(
+                "error",
+                result.message || "Redemption failed. Please try again."
+            );
+            return;
+        }
+
+        formCard.classList.add("hidden");
+        successCard.classList.remove("hidden");
+
+        document.getElementById("successEmail").textContent =
+            result.email;
+
+    } catch (error) {
+        console.error(error);
+
+        showMessage(
+            "error",
+            "Unable to connect to the server. Please try again."
+        );
+
+    } finally {
+        button.disabled = false;
+        spinner.classList.add("hidden");
+        buttonText.textContent = "REDEEM COUPON →";
+    }
+});
+</script>
+
+</body>
+</html>
