@@ -369,112 +369,535 @@ Access Paid Courses
             </div>
         </section>
         <!-- ===================== KNOWLEDGE BASE ===================== -->
-<section id="knowledgebase" class="border-t border-slate-900 bg-slate-950/10 py-24">
-    <div class="max-w-7xl mx-auto px-6">
 
-        <div class="text-center mb-16">
-            <span class="text-xs font-bold tracking-widest uppercase text-cyberRed">
-                Technical Library
+<!-- ===================== KNOWLEDGE BASE ===================== -->
+<section id="knowledgebase" class="kb-world relative overflow-hidden py-24">
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+        <!-- HEADER -->
+        <div class="text-center mb-14">
+            <span class="text-xs font-bold tracking-[0.25em] uppercase text-cyberCyan">
+                YOUR CYBERSECURITY JOURNEY
             </span>
 
-            <h2 class="font-display text-4xl font-bold text-white mt-3">
-                Learning Modules
+            <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-4">
+                Level Up Your <span class="text-cyberRed">Skills.</span>
             </h2>
 
-            <p class="text-slate-400 max-w-2xl mx-auto mt-4 text-sm leading-relaxed">
-                Expand your cybersecurity knowledge through detailed technical write-ups,
-                practical research notes, offensive security methodologies and
-                information gathering guides.
+            <p class="text-slate-400 max-w-xl mx-auto mt-4 text-sm leading-relaxed">
+                Learn cybersecurity one lesson at a time.
+                Explore learning paths, unlock new concepts and
+                develop real-world security skills.
             </p>
         </div>
 
-
-        <div class="kb-search-wrapper">
+        <!-- SEARCH -->
+        <div class="kb-search-wrapper max-w-2xl mx-auto mb-16">
             <div class="kb-search-box">
                 <span class="kb-search-icon">⌕</span>
                 <input
                     id="kb-search"
                     type="text"
-                    placeholder="Search articles, vulnerabilities, techniques..."
+                    placeholder="Find a lesson, vulnerability or technique..."
                     autocomplete="off"
                     oninput="searchKnowledgeBase(this.value)"
                 >
-                <span id="kb-search-clear" onclick="clearKnowledgeSearch()">×</span>
+                <span id="kb-search-clear"
+                    onclick="clearKnowledgeSearch()">×</span>
             </div>
             <div id="kb-search-results" class="kb-search-results hidden"></div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- LEARNING PATHS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
 
-            <!-- WEB SECURITY -->
-            <div class="group border border-slate-800 bg-cardBg/30 p-10 rounded-sm hover:border-cyberCyan transition-all duration-300">
+            <!-- ================= WEB SECURITY PATH ================= -->
+            <div class="kb-path kb-path-cyan">
 
-                <div class="text-5xl mb-6">🌐</div>
+                <div class="kb-unit-header">
+                    <div class="flex items-center gap-4">
+                        <div class="kb-unit-icon">🌐</div>
+                        <div>
+                            <span class="kb-unit-label">UNIT 01</span>
+                            <h3>Web Application Security</h3>
+                            <p>Master the security of modern web applications.</p>
+                        </div>
+                    </div>
+                    <span class="kb-unit-count">18 NOTES</span>
+                </div>
 
-                <h3 class="font-display text-2xl font-bold text-white mb-4">
-                    Web Application Security
-                </h3>
+                <!-- LESSON MAP -->
+                <div class="kb-lesson-map">
 
-                <p class="text-slate-400 text-sm leading-relaxed mb-8">
-                    Explore web security from the ground up including authentication,
-                    access control, SQL injection, XSS, backend attacks, source code
-                    review and professional penetration testing methodology.
-                </p>
+                    <div class="kb-lesson">
+                        <div class="kb-node kb-node-cyan">🌍</div>
+                        <div class="kb-lesson-info">
+                            <span>LESSON 01</span>
+                            <h4>Web Security Fundamentals</h4>
+                            <p>Understand how web applications work.</p>
+                        </div>
+                        <span class="kb-node-arrow">→</span>
+                    </div>
 
-                <div class="space-y-2 text-sm text-slate-300 mb-8">
+                    <div class="kb-lesson kb-shift-right">
+                        <div class="kb-node kb-node-cyan">🔐</div>
+                        <div class="kb-lesson-info">
+                            <span>LESSON 02</span>
+                            <h4>Authentication & Access Control</h4>
+                            <p>Explore authentication and authorization.</p>
+                        </div>
+                        <span class="kb-node-arrow">→</span>
+                    </div>
 
-                    <div>✓ 18 Technical Notes Guide</div>
-                    <div>✓ Practical Methodologies</div>
-                    <div>✓ Beginner → Advanced</div>
+                    <div class="kb-lesson">
+                        <div class="kb-node kb-node-cyan">💉</div>
+                        <div class="kb-lesson-info">
+                            <span>LESSON 03</span>
+                            <h4>Injection Vulnerabilities</h4>
+                            <p>Study SQL injection, XSS and more.</p>
+                        </div>
+                        <span class="kb-node-arrow">→</span>
+                    </div>
+
+                    <div class="kb-lesson kb-shift-right">
+                        <div class="kb-node kb-node-cyan">🧪</div>
+                        <div class="kb-lesson-info">
+                            <span>LESSON 04</span>
+                            <h4>Security Research</h4>
+                            <p>Practice analysis and source code review.</p>
+                        </div>
+                        <span class="kb-node-arrow">→</span>
+                    </div>
 
                 </div>
 
-                <button
-                    onclick="showKnowledgeBase('web')"
-                    class="w-full border border-cyberCyan text-cyberCyan py-3 rounded-sm font-bold hover:bg-cyberCyan hover:text-darkBg transition-all">
+                <div class="kb-path-footer">
+                    <div>
+                        <strong>18 Technical Notes</strong>
+                        <span>Beginner → Advanced</span>
+                    </div>
 
-                    Browse Study Notes →
-
-                </button>
+                    <button onclick="showKnowledgeBase('web')"
+                        class="kb-start-btn kb-cyan-btn">
+                        START LEARNING →
+                    </button>
+                </div>
 
             </div>
 
-            <!-- INFO GATHERING -->
-            <div class="group border border-slate-800 bg-cardBg/30 p-10 rounded-sm hover:border-cyberRed transition-all duration-300">
 
-                <div class="text-5xl mb-6">🔎</div>
+            <!-- ================= RECONNAISSANCE PATH ================= -->
+            <div class="kb-path kb-path-red">
 
-                <h3 class="font-display text-2xl font-bold text-white mb-4">
-                    Information Gathering & Security Vulnerabilties & Networking Modules
-                </h3>
+                <div class="kb-unit-header">
+                    <div class="flex items-center gap-4">
+                        <div class="kb-unit-icon">🔎</div>
+                        <div>
+                            <span class="kb-unit-label">UNIT 02</span>
+                            <h3>Recon & Security Research</h3>
+                            <p>Discover, investigate and understand vulnerabilities.</p>
+                        </div>
+                    </div>
+                    <span class="kb-unit-count">RESEARCH</span>
+                </div>
 
-                <p class="text-slate-400 text-sm leading-relaxed mb-8">
-                    Learn passive and active reconnaissance techniques using
-                    industry-standard tools and live vulnerabilties like open redirect, cors, csrf, etc
-                </p>
+                <!-- LESSON MAP -->
+                <div class="kb-lesson-map">
 
-                <div class="space-y-2 text-sm text-slate-300 mb-8">
+                    <div class="kb-lesson">
+                        <div class="kb-node kb-node-red">🛰️</div>
+                        <div class="kb-lesson-info">
+                            <span>LESSON 01</span>
+                            <h4>Information Gathering</h4>
+                            <p>Learn how security researchers gather information.</p>
+                        </div>
+                        <span class="kb-node-arrow">→</span>
+                    </div>
 
-                    <div>✓ Active & Passive Recon </div>
-                    <div>✓ Secrity Vlnerabilties in Websites</div>
-                    <div>✓ Industry Tools</div>
+                    <div class="kb-lesson kb-shift-right">
+                        <div class="kb-node kb-node-red">🕵️</div>
+                        <div class="kb-lesson-info">
+                            <span>LESSON 02</span>
+                            <h4>Passive & Active Recon</h4>
+                            <p>Explore reconnaissance methodologies.</p>
+                        </div>
+                        <span class="kb-node-arrow">→</span>
+                    </div>
+
+                    <div class="kb-lesson">
+                        <div class="kb-node kb-node-red">🛡️</div>
+                        <div class="kb-lesson-info">
+                            <span>LESSON 03</span>
+                            <h4>Website Vulnerabilities</h4>
+                            <p>Understand CORS, CSRF and open redirects.</p>
+                        </div>
+                        <span class="kb-node-arrow">→</span>
+                    </div>
+
+                    <div class="kb-lesson kb-shift-right">
+                        <div class="kb-node kb-node-red">⚙️</div>
+                        <div class="kb-lesson-info">
+                            <span>LESSON 04</span>
+                            <h4>Industry Tools</h4>
+                            <p>Explore tools used in security research.</p>
+                        </div>
+                        <span class="kb-node-arrow">→</span>
+                    </div>
 
                 </div>
 
-                <button
-                    onclick="showKnowledgeBase('recon')"
-                    class="w-full border border-cyberRed text-cyberRed py-3 rounded-sm font-bold hover:bg-cyberRed hover:text-white transition-all">
+                <div class="kb-path-footer">
+                    <div>
+                        <strong>Practical Research</strong>
+                        <span>Learn through exploration</span>
+                    </div>
 
-                    Browse Study Notes →
-
-                </button>
+                    <button onclick="showKnowledgeBase('recon')"
+                        class="kb-start-btn kb-red-btn">
+                        START LEARNING →
+                    </button>
+                </div>
 
             </div>
 
         </div>
 
+        <!-- BOTTOM TEXT -->
+        <div class="text-center mt-14">
+            <p class="text-xs text-slate-500 tracking-widest uppercase">
+                <span class="text-cyberCyan">●</span>
+                Learn. Practice. Research. Repeat.
+            </p>
+        </div>
+
     </div>
 </section>
+
+
+<!-- ===================== KNOWLEDGE BASE STYLES ===================== -->
+<style>
+
+.kb-world {
+    background:
+        radial-gradient(ellipse at 10% 15%, rgba(0,240,255,0.07), transparent 35%),
+        radial-gradient(ellipse at 90% 80%, rgba(255,74,90,0.07), transparent 35%),
+        #0B111E;
+}
+
+/* PATH CARD */
+
+.kb-path {
+    position: relative;
+    background: #121A2E;
+    border: 2px solid #253149;
+    border-radius: 24px;
+    padding: 28px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.kb-path:hover {
+    transform: translateY(-5px);
+}
+
+.kb-path-cyan:hover {
+    border-color: #00F0FF;
+    box-shadow: 0 15px 45px rgba(0,240,255,0.08);
+}
+
+.kb-path-red:hover {
+    border-color: #FF4A5A;
+    box-shadow: 0 15px 45px rgba(255,74,90,0.08);
+}
+
+/* UNIT HEADER */
+
+.kb-unit-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #29364D;
+}
+
+.kb-unit-icon {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    background: #0B111E;
+    border-radius: 18px;
+    border: 2px solid #33415A;
+}
+
+.kb-unit-label {
+    color: #00F0FF;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.kb-path-red .kb-unit-label {
+    color: #FF4A5A;
+}
+
+.kb-unit-header h3 {
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+.kb-unit-header p {
+    color: #94A3B8;
+    font-size: 11px;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.kb-unit-count {
+    color: #94A3B8;
+    font-size: 9px;
+    font-weight: 900;
+    white-space: nowrap;
+    background: #0B111E;
+    padding: 8px 10px;
+    border-radius: 20px;
+}
+
+/* LESSON PATH */
+
+.kb-lesson-map {
+    position: relative;
+    padding: 25px 0;
+}
+
+.kb-lesson-map::before {
+    content: "";
+    position: absolute;
+    top: 45px;
+    bottom: 45px;
+    left: 35px;
+    width: 4px;
+    border-radius: 10px;
+    background: repeating-linear-gradient(
+        to bottom,
+        #34445C 0px,
+        #34445C 7px,
+        transparent 7px,
+        transparent 14px
+    );
+}
+
+.kb-lesson {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 17px;
+    background: rgba(11,17,30,0.65);
+    border: 1px solid #26334A;
+    transition: 0.25s ease;
+}
+
+.kb-lesson:hover {
+    transform: scale(1.025);
+    background: #19263D;
+    border-color: #52617A;
+}
+
+.kb-shift-right {
+    margin-left: 35px;
+}
+
+.kb-node {
+    position: relative;
+    z-index: 1;
+    width: 53px;
+    height: 53px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 23px;
+    background: #0B111E;
+    border: 3px solid;
+    box-shadow: 0 5px 0 #080D16;
+}
+
+.kb-node-cyan {
+    border-color: #00F0FF;
+    box-shadow: 0 5px 0 #087E8A;
+}
+
+.kb-node-red {
+    border-color: #FF4A5A;
+    box-shadow: 0 5px 0 #922C3A;
+}
+
+.kb-lesson-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.kb-lesson-info span {
+    color: #94A3B8;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.kb-lesson-info h4 {
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 3px;
+}
+
+.kb-lesson-info p {
+    color: #94A3B8;
+    font-size: 10px;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.kb-node-arrow {
+    color: #64748B;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+.kb-path-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid #29364D;
+}
+
+.kb-path-footer strong {
+    display: block;
+    color: white;
+    font-size: 12px;
+}
+
+.kb-path-footer span {
+    display: block;
+    color: #94A3B8;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.kb-start-btn {
+    border: none;
+    padding: 13px 17px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.kb-cyan-btn {
+    background: #00F0FF;
+    color: #0B111E;
+    box-shadow: 0 4px 0 #087E8A;
+}
+
+.kb-red-btn {
+    background: #FF4A5A;
+    color: white;
+    box-shadow: 0 4px 0 #922C3A;
+}
+
+.kb-start-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.kb-start-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .kb-path {
+        padding: 18px;
+        border-radius: 19px;
+    }
+
+    .kb-unit-header {
+        align-items: flex-start;
+    }
+
+    .kb-unit-header h3 {
+        font-size: 16px;
+    }
+
+    .kb-unit-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 23px;
+    }
+
+    .kb-unit-count {
+        font-size: 8px;
+        padding: 6px;
+    }
+
+    .kb-shift-right {
+        margin-left: 17px;
+    }
+
+    .kb-lesson-map::before {
+        left: 29px;
+    }
+
+    .kb-node {
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
+    }
+
+    .kb-lesson {
+        gap: 10px;
+        padding: 9px;
+    }
+
+    .kb-lesson-info h4 {
+        font-size: 11px;
+    }
+
+    .kb-lesson-info p {
+        font-size: 9px;
+    }
+
+    .kb-path-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .kb-start-btn {
+        width: 100%;
+    }
+}
+
+</style>
+
 <!-- =================== END KNOWLEDGE BASE =================== -->
 <section id="about" class="border-t border-slate-900 bg-slate-950/20 py-24">
     <div class="max-w-7xl mx-auto px-6">
