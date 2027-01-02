@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B111E">
+  <title>PM.SECURITIES | Lab Reports</title>
+  <link rel="icon" type="image/png" href="pm.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--bg:#0B111E;--card:#121A2E;--cyan:#00F0FF;--red:#FF4A5A;--text:#E2E8F0;--muted:#94A3B8;--line:#26344B}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:40px 40px}
+    button,input{font:inherit}
+    a{color:inherit;text-decoration:none}
+    .topbar{height:76px;position:sticky;top:0;z-index:30;background:rgba(11,17,30,.88);backdrop-filter:blur(16px);border-bottom:1px solid #1E293B}
+    .topinner{max-width:1280px;height:100%;margin:auto;padding:0 25px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font:700 22px 'Space Grotesk';letter-spacing:1px;color:#fff}.brand span{color:var(--red)}
+    .back{border:1px solid #334155;padding:10px 15px;color:#CBD5E1;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+    .back:hover{border-color:var(--cyan);color:var(--cyan)}
+    .hero{max-width:1280px;margin:auto;padding:68px 25px 34px;text-align:center;position:relative}
+    .eyebrow{font-size:10px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--cyan)}
+    h1{font:700 clamp(34px,5vw,54px)/1.12 'Space Grotesk';color:#fff;margin:16px 0}
+    h1 span{color:var(--red)}
+    .intro{max-width:650px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.8}
+    .layout{max-width:1280px;margin:25px auto 90px;padding:0 25px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:25px;align-items:start}
+    .sidebar{position:sticky;top:98px;background:rgba(18,26,46,.88);border:1px solid var(--line);padding:20px;border-radius:15px}
+    .side-title{font:700 13px 'Space Grotesk';color:#fff;margin:0 0 14px}
+    .filter-list{display:grid;gap:7px;max-height:62vh;overflow:auto;padding-right:3px}
+    .filter-btn{width:100%;border:1px solid transparent;background:transparent;color:#9AA9BC;text-align:left;padding:10px 11px;border-radius:8px;font-size:11px;cursor:pointer;transition:.2s}
+    .filter-btn:hover{background:#0B111E;color:#fff;border-color:#2D4058}
+    .filter-btn.active{background:rgba(0,240,255,.08);border-color:rgba(0,240,255,.35);color:var(--cyan);font-weight:800}
+    .filter-count{float:right;color:#64748B;font-size:10px}
+    .main{min-width:0}
+    .searchline{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+    .searchbox{display:flex;align-items:center;gap:11px;flex:1;min-width:0;height:52px;background:rgba(18,26,46,.9);border:1px solid #334155;border-radius:999px;padding:0 18px;transition:.2s}
+    .searchbox:focus-within{border-color:rgba(0,240,255,.75);box-shadow:0 0 0 3px rgba(0,240,255,.07)}
+    .search-icon{color:var(--cyan);font-size:21px}
+    #search{width:100%;border:0;outline:0;background:transparent;color:#fff;font-size:12px}
+    #search::placeholder{color:#64748B}
+    .result-count{font-size:10px;color:#64748B;white-space:nowrap}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .lab-card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(18,26,46,.98),rgba(13,21,38,.98));border:1px solid #26344B;border-radius:13px;padding:21px;min-height:205px;display:flex;flex-direction:column;transition:transform .22s,border-color .22s,box-shadow .22s}
+    .lab-card:before{content:"";position:absolute;left:0;top:0;width:3px;height:0;background:var(--cyan);transition:.3s}
+    .lab-card:hover{transform:translateY(-3px);border-color:rgba(0,240,255,.45);box-shadow:0 15px 35px rgba(0,0,0,.22)}
+    .lab-card:hover:before{height:100%}
+    .vuln-tag{align-self:flex-start;display:inline-flex;max-width:100%;padding:6px 9px;border:1px solid rgba(0,240,255,.25);background:rgba(0,240,255,.06);border-radius:5px;color:var(--cyan);font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+    .lab-card h2{font:700 19px/1.35 'Space Grotesk';color:#fff;margin:14px 0 8px}
+    .lab-desc{font-size:11px;line-height:1.7;color:#94A3B8;margin:0 0 18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .card-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .report-btn{border:1px solid rgba(0,240,255,.4);background:rgba(0,240,255,.08);color:var(--cyan);padding:10px 13px;border-radius:6px;font-size:10px;font-weight:800;cursor:pointer;transition:.2s}
+    .report-btn:hover{background:var(--cyan);color:var(--bg)}
+    .reel-btn{border:0;background:#1677E8;color:white;padding:10px 13px;border-radius:6px;font-size:10px;font-weight:800;cursor:pointer;transition:.2s;box-shadow:0 3px 0 #0B4D9B}
+    .reel-btn:hover{background:#3290FF;transform:translateY(-1px)}
+    .empty,.status{border:1px dashed #334155;background:rgba(18,26,46,.55);border-radius:12px;padding:35px 20px;text-align:center;color:#94A3B8;font-size:12px;line-height:1.7}
+    .empty strong{display:block;color:#fff;font:700 17px 'Space Grotesk';margin-bottom:7px}
+    .error{color:#FDA4AF}
+    .modal{position:fixed;inset:0;z-index:100;background:rgba(3,7,15,.88);backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal-panel{width:min(900px,100%);max-height:88vh;overflow:auto;background:#111A2D;border:1px solid #34445E;border-radius:13px;box-shadow:0 25px 90px rgba(0,0,0,.55)}
+    .modal-head{position:sticky;top:0;z-index:2;background:rgba(17,26,45,.97);backdrop-filter:blur(12px);border-bottom:1px solid #29364D;padding:21px 25px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+    .modal-kicker{color:var(--cyan);font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .modal-head h2{font:700 23px/1.3 'Space Grotesk';color:#fff;margin:7px 0 0}
+    .close{border:0;background:transparent;color:#94A3B8;font-size:30px;line-height:1;cursor:pointer}.close:hover{color:#fff}
+    .modal-body{padding:24px 25px 30px}
+    .detail-row{padding:0 0 23px;margin:0 0 23px;border-bottom:1px solid #26344B}
+    .detail-row:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+    .detail-label{display:flex;align-items:center;gap:9px;color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+    .detail-label:before{content:"";width:17px;height:2px;background:var(--red)}
+    .detail-content{color:#CBD5E1;font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+    .detail-content:empty:after{content:"No additional content provided.";color:#64748B;font-style:italic}
+    .modal-footer{padding:17px 25px;border-top:1px solid #29364D;display:flex;justify-content:flex-end}
+    .modal-footer .reel-btn{padding:12px 17px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.filter-list{display:flex;flex-wrap:wrap;max-height:none}.filter-btn{width:auto;border:1px solid #26344B}.filter-count{margin-left:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.topinner{padding:0 16px}.brand{font-size:18px}.hero{padding:48px 18px 25px}.layout{padding:0 16px;margin-top:15px}.cards{grid-template-columns:1fr}.lab-card{min-height:190px}.searchline{align-items:stretch;flex-direction:column}.result-count{text-align:right}.modal{padding:9px}.modal-head,.modal-body{padding:18px}.modal-head h2{font-size:19px}.card-actions{align-items:stretch}.report-btn,.reel-btn{flex:1}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topinner">
+      <a class="brand" href="index.html" aria-label="PM Securities home">PM.<span>SECURITIES</span></a>
+      <a class="back" href="index.html">← Back to Homepage</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">PM.SECURITIES · PRACTICAL SECURITY RESEARCH</div>
+    <h1>Security Lab <span>Reports.</span></h1>
+    <p class="intro">Explore detailed explanations of security labs, understand the underlying application behaviour, and study the root cause and security impact behind each vulnerability.</p>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Lab vulnerability filters">
+      <h2 class="side-title">VULNERABILITY MENU</h2>
+      <div id="filterList" class="filter-list">
+        <button class="filter-btn active" data-filter="all">All Labs <span class="filter-count" id="allCount">—</span></button>
+      </div>
+    </aside>
+
+    <section class="main" aria-label="Lab reports">
+      <div class="searchline">
+        <label class="searchbox">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="sr-only">Search labs</span>
+          <input id="search" type="search" placeholder="Search lab name, vulnerability or description..." autocomplete="off">
+        </label>
+        <div class="result-count" id="resultCount" aria-live="polite">Loading reports…</div>
+      </div>
+      <div id="cards" class="cards">
+        <div class="status">Connecting to the lab reports database…</div>
+      </div>
+      <div id="loadError" class="status error" hidden></div>
+    </section>
+  </main>
+
+  <div id="reportModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="modal-panel">
+      <header class="modal-head">
+        <div>
+          <div class="modal-kicker" id="modalType">LAB EXPLANATION</div>
+          <h2 id="modalTitle">Lab report</h2>
+        </div>
+        <button class="close" id="closeModal" type="button" aria-label="Close report">&times;</button>
+      </header>
+      <div class="modal-body">
+        <section class="detail-row">
+          <div class="detail-label">Vulnerability Type</div>
+          <div class="detail-content" id="detailType"></div>
+        </section>
+        <section class="detail-row">
+          <div class="detail-label">Lab Description</div>
+          <div class="detail-content" id="detailDescription"></div>
+        </section>
+        <section class="detail-row">
+          <div class="detail-label">Full Lab Explanation & Solution</div>
+          <div class="detail-content" id="detailSolution"></div>
+        </section>
+        <section class="detail-row" id="extraNotesRow">
+          <div class="detail-label">Additional Notes</div>
+          <div class="detail-content" id="detailNotes"></div>
+        </section>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="reel-btn" id="modalReel" hidden>View Explanatory Reel ↗</button>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    // The publishable key is designed for browser use. Never put a service_role key here.
+    const SUPABASE_URL = "https://dxabaafoboaoawwmignq.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_dEeylwVFjJVkE8rgDQ3sfA_2IDrV0sO";
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      const message = document.getElementById("loadError");
+      message.hidden = false;
+      message.textContent = "Supabase JavaScript failed to load. Check your internet connection or whether the CDN is blocked, then refresh.";
+      throw new Error("Supabase JS client unavailable; CDN script did not load.");
+    }
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const state = { reports: [], filter: "all", query: "" };
+    const cards = document.getElementById("cards");
+    const filterList = document.getElementById("filterList");
+    const searchInput = document.getElementById("search");
+    const resultCount = document.getElementById("resultCount");
+    const modal = document.getElementById("reportModal");
+    let previouslyFocused = null;
+
+    const clean = value => value == null ? "" : String(value);
+    const normalized = value => clean(value).toLocaleLowerCase().trim();
+
+    function makeButton(label, className, onClick) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = className;
+      button.textContent = label;
+      button.addEventListener("click", onClick);
+      return button;
+    }
+
+    function filteredReports() {
+      return state.reports.filter(report => {
+        const matchesType = state.filter === "all" || clean(report.vulnerability_type) === state.filter;
+        const haystack = [report.vulnerability_type, report.lab_name, report.lab_description,
+          report.lab_solution, report.extra_notes].map(normalized).join(" ");
+        return matchesType && (!state.query || haystack.includes(state.query));
+      });
+    }
+
+   
+function renderFilters() {
+  const counts = new Map();
+
+  state.reports.forEach(r => {
+    const type = clean(r.vulnerability_type).trim() || "Uncategorised";
+    counts.set(type, (counts.get(type) || 0) + 1);
+  });
+
+  filterList.replaceChildren();
+
+  const entries = [
+    ["all", "All Labs", state.reports.length],
+    ...[...counts.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([type, count]) => [type, type, count])
+  ];
+
+  entries.forEach(([value, label, count]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className =
+      "filter-btn" + (state.filter === value ? " active" : "");
+    button.dataset.filter = value;
+
+    button.append(document.createTextNode(label));
+
+    const number = document.createElement("span");
+    number.className = "filter-count";
+    number.textContent = count;
+
+    button.append(number);
+
+    button.addEventListener("click", () => {
+      state.filter = value;
+      renderFilters();
+      renderCards();
+    });
+
+    filterList.append(button);
+  });
+
+  // Update the total only if the element exists.
+  const allCount = document.getElementById("allCount");
+
+  if (allCount) {
+    allCount.textContent = state.reports.length;
+  }
+}
+
+
+    function openReel(url) {
+      const target = clean(url).trim();
+      if (!target) return;
+      try {
+        const parsed = new URL(target, window.location.href);
+        if (!["http:", "https:"].includes(parsed.protocol)) return;
+        window.open(parsed.href, "_blank", "noopener,noreferrer");
+      } catch (_) { /* Ignore malformed database URLs. */ }
+    }
+
+    function openReport(report) {
+      previouslyFocused = document.activeElement;
+      document.getElementById("modalType").textContent = clean(report.vulnerability_type) || "LAB EXPLANATION";
+      document.getElementById("modalTitle").textContent = clean(report.lab_name) || "Untitled lab";
+      document.getElementById("detailType").textContent = clean(report.vulnerability_type);
+      document.getElementById("detailDescription").textContent = clean(report.lab_description);
+      document.getElementById("detailSolution").textContent = clean(report.lab_solution);
+      document.getElementById("detailNotes").textContent = clean(report.extra_notes);
+      const reelButton = document.getElementById("modalReel");
+      const reelUrl = clean(report.explanatory_reel).trim();
+      reelButton.hidden = !reelUrl;
+      reelButton.onclick = () => openReel(reelUrl);
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeModal").focus();
+    }
+
+    function closeReport() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      if (previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
+    }
+
+    function renderCards() {
+      const visible = filteredReports();
+      cards.replaceChildren();
+      resultCount.textContent = `${visible.length} ${visible.length === 1 ? "LAB" : "LABS"} FOUND`;
+      if (!visible.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        const strong = document.createElement("strong");
+        strong.textContent = "No matching labs";
+        empty.append(strong, document.createTextNode("Try another search term or select a different vulnerability type."));
+        cards.append(empty);
+        return;
+      }
+
+      visible.forEach(report => {
+        const card = document.createElement("article");
+        card.className = "lab-card";
+        const type = document.createElement("span");
+        type.className = "vuln-tag";
+        type.textContent = clean(report.vulnerability_type) || "Uncategorised";
+        const title = document.createElement("h2");
+        title.textContent = clean(report.lab_name) || "Untitled lab";
+        const description = document.createElement("p");
+        description.className = "lab-desc";
+        description.textContent = clean(report.lab_description) || "Open the report to explore the lab explanation.";
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+        const view = makeButton("View Full Report →", "report-btn", () => openReport(report));
+        actions.append(view);
+        const reelUrl = clean(report.explanatory_reel).trim();
+        if (reelUrl) {
+          const reel = makeButton("View Explanatory Reel", "reel-btn", () => openReel(reelUrl));
+          actions.append(reel);
+        }
+        card.append(type, title, description, actions);
+        cards.append(card);
+      });
+    }
+
+    async function loadReports() {
+      try {
+        const { data, error } = await db
+          .from("lab_reports")
+          .select("id,created_at,vulnerability_type,lab_name,lab_description,lab_solution,extra_notes,explanatory_reel")
+          .order("created_at", { ascending: false });
+        if (error) throw error;
+        state.reports = data || [];
+        renderFilters();
+        renderCards();
+      } catch (error) {
+        console.error("Could not load lab_reports:", error);
+        cards.replaceChildren();
+        resultCount.textContent = "DATABASE CONNECTION FAILED";
+        const message = document.getElementById("loadError");
+        message.hidden = false;
+        const details = [error?.message, error?.code ? `Code: ${error.code}` : "", error?.details, error?.hint]
+          .filter(Boolean).join("\n");
+        message.style.whiteSpace = "pre-wrap";
+        message.textContent = "Unable to load lab reports.\n\nSupabase says: " + (details || "No detailed error was returned. Open the browser developer console for more information.") + "\n\nCheck the project URL/key, public.lab_reports table and columns, and the anon SELECT policy.";
+      }
+    }
+
+    searchInput.addEventListener("input", event => {
+      state.query = normalized(event.target.value);
+      renderCards();
+    });
+    document.getElementById("closeModal").addEventListener("click", closeReport);
+    modal.addEventListener("click", event => { if (event.target === modal) closeReport(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("open")) closeReport();
+    });
+
+    loadReports();
+  </script>
+</body>
+</html>
